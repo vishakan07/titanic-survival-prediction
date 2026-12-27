@@ -123,7 +123,12 @@ titanic-survival-prediction/
 │   ├── eda_visualizations.py          # Six EDA chart generators
 │   ├── model_training.py              # Baseline, Decision Tree, depth sweep, importance
 │   ├── model_evaluation.py            # Metrics, confusion matrix, evaluation plots
-│   └── run_pipeline.py                # CLI entry point reproducing every artifact
+│   ├── run_pipeline.py                # CLI entry point reproducing every artifact
+│   └── export_web_app.py              # Exports exact trained tree to docs/data.js
+│
+├── docs/
+│   ├── index.html                     # Public GitHub Pages interactive deployment
+│   └── data.js                        # Auto-generated tree + verified metrics
 │
 ├── outputs/
 │   ├── visualizations/                # 10 PNG charts (EDA + evaluation + tree)
@@ -293,6 +298,13 @@ All charts are saved in `outputs/visualizations/` and displayed inline in the no
 ---
 
 ## 11. Deployment
+
+### 🌐 Public Deployment Link (GitHub Pages)
+
+**https://vishakan07.github.io/titanic-survival-prediction/**
+
+A public, browser-only interactive site generated from `docs/index.html` and `docs/data.js`.
+`python src/export_web_app.py` serializes the **exact trained sklearn Decision Tree** (thresholds, branches, and leaf class distributions) plus all evaluation metrics into `docs/data.js`, so the live predictor reproduces Python's predictions and probabilities identically while hosting statically on GitHub Pages.
 
 ### Interactive Web App (Streamlit)
 
