@@ -100,7 +100,18 @@ def main() -> dict:
         + ";\n",
         encoding="utf-8",
     )
+
+    # GitHub Pages publishes only the /docs subtree, so copy charts alongside index.html.
+    import shutil
+
+    chart_source = PROJECT_ROOT / "outputs" / "visualizations"
+    chart_target = DOCS_DIR / "outputs" / "visualizations"
+    chart_target.mkdir(parents=True, exist_ok=True)
+    for chart in chart_source.glob("*.png"):
+        shutil.copy2(chart, chart_target / chart.name)
+
     print(f"Exported exact decision tree and metrics to {output}")
+    print(f"Copied {len(list(chart_target.glob('*.png')))} charts to {chart_target}")
     return payload
 
 
