@@ -1,0 +1,247 @@
+{
+  "dataset": {
+    "source": "seaborn.load_dataset('titanic')",
+    "selected_columns": [
+      "survived",
+      "pclass",
+      "sex",
+      "age",
+      "fare"
+    ],
+    "shape": {
+      "rows": 891,
+      "columns": 5
+    },
+    "missing_values": {
+      "survived": 0,
+      "pclass": 0,
+      "sex": 0,
+      "age": 177,
+      "fare": 0
+    },
+    "survival_counts": {
+      "0": 549,
+      "1": 342
+    }
+  },
+  "preprocessing": {
+    "sex_mapping": {
+      "female": 1,
+      "male": 0
+    },
+    "age_imputation": "median of training split",
+    "age_median": 28.5,
+    "missing_age_filled": 137,
+    "target_name": "survived",
+    "train_rows": 712,
+    "test_rows": 179,
+    "train_missing_age_filled": 137,
+    "test_missing_age_filled": 40,
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_positive_rate": 0.38342696629213485,
+    "test_positive_rate": 0.3854748603351955,
+    "full_dataset_age_median_display": 28.0,
+    "full_dataset_missing_ages": 177,
+    "feature_columns": [
+      "pclass",
+      "sex",
+      "age",
+      "fare"
+    ],
+    "target_column": "survived"
+  },
+  "baseline": {
+    "strategy": "majority class from y_train",
+    "majority_class": 0,
+    "accuracy": 0.6145251396648045,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "confusion_matrix": [
+      [
+        110,
+        0
+      ],
+      [
+        69,
+        0
+      ]
+    ]
+  },
+  "model": {
+    "algorithm": "DecisionTreeClassifier",
+    "parameters": {
+      "max_depth": 4,
+      "random_state": 42
+    },
+    "train_accuracy": 0.8314606741573034
+  },
+  "evaluation": {
+    "accuracy": 0.776536312849162,
+    "precision": 0.8717948717948718,
+    "recall": 0.4927536231884058,
+    "f1_score": 0.6296296296296297,
+    "improvement_over_baseline": 0.16201117318435754,
+    "confusion_matrix": [
+      [
+        105,
+        5
+      ],
+      [
+        35,
+        34
+      ]
+    ],
+    "true_positive": 34,
+    "true_negative": 105,
+    "false_positive": 5,
+    "false_negative": 35,
+    "classification_report": {
+      "0": {
+        "precision": 0.75,
+        "recall": 0.9545454545454546,
+        "f1-score": 0.84,
+        "support": 110.0
+      },
+      "1": {
+        "precision": 0.8717948717948718,
+        "recall": 0.4927536231884058,
+        "f1-score": 0.6296296296296297,
+        "support": 69.0
+      },
+      "accuracy": 0.776536312849162,
+      "macro avg": {
+        "precision": 0.8108974358974359,
+        "recall": 0.7236495388669302,
+        "f1-score": 0.7348148148148148,
+        "support": 179.0
+      },
+      "weighted avg": {
+        "precision": 0.7969488611946712,
+        "recall": 0.776536312849162,
+        "f1-score": 0.758907510862818,
+        "support": 179.0
+      }
+    }
+  },
+  "overfitting": {
+    "depths": [
+      {
+        "max_depth": 1,
+        "train_accuracy": 0.7893258426966292,
+        "test_accuracy": 0.776536312849162,
+        "accuracy_gap": 0.012789529847467174
+      },
+      {
+        "max_depth": 2,
+        "train_accuracy": 0.8047752808988764,
+        "test_accuracy": 0.7597765363128491,
+        "accuracy_gap": 0.04499874458602726
+      },
+      {
+        "max_depth": 3,
+        "train_accuracy": 0.8258426966292135,
+        "test_accuracy": 0.7932960893854749,
+        "accuracy_gap": 0.03254660724373859
+      },
+      {
+        "max_depth": 4,
+        "train_accuracy": 0.8314606741573034,
+        "test_accuracy": 0.776536312849162,
+        "accuracy_gap": 0.05492436130814138
+      },
+      {
+        "max_depth": 5,
+        "train_accuracy": 0.8651685393258427,
+        "test_accuracy": 0.7653631284916201,
+        "accuracy_gap": 0.09980541083422256
+      },
+      {
+        "max_depth": 6,
+        "train_accuracy": 0.8792134831460674,
+        "test_accuracy": 0.776536312849162,
+        "accuracy_gap": 0.10267717029690537
+      },
+      {
+        "max_depth": 7,
+        "train_accuracy": 0.8834269662921348,
+        "test_accuracy": 0.770949720670391,
+        "accuracy_gap": 0.11247724562174377
+      },
+      {
+        "max_depth": 8,
+        "train_accuracy": 0.9058988764044944,
+        "test_accuracy": 0.776536312849162,
+        "accuracy_gap": 0.12936256355533238
+      },
+      {
+        "max_depth": 9,
+        "train_accuracy": 0.9185393258426966,
+        "test_accuracy": 0.7821229050279329,
+        "accuracy_gap": 0.13641642081476368
+      },
+      {
+        "max_depth": 10,
+        "train_accuracy": 0.925561797752809,
+        "test_accuracy": 0.7653631284916201,
+        "accuracy_gap": 0.16019866926118886
+      },
+      {
+        "max_depth": 11,
+        "train_accuracy": 0.9339887640449438,
+        "test_accuracy": 0.7821229050279329,
+        "accuracy_gap": 0.15186585901701088
+      },
+      {
+        "max_depth": 12,
+        "train_accuracy": 0.9382022471910112,
+        "test_accuracy": 0.7988826815642458,
+        "accuracy_gap": 0.1393195656267654
+      }
+    ],
+    "best_depth": {
+      "max_depth": 12,
+      "test_accuracy": 0.7988826815642458,
+      "train_accuracy": 0.9382022471910112,
+      "accuracy_gap": 0.1393195656267654
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "sex",
+      "importance": 0.5985697846603952,
+      "importance_percent": 59.85697846603952
+    },
+    {
+      "feature": "pclass",
+      "importance": 0.208208592588616,
+      "importance_percent": 20.8208592588616
+    },
+    {
+      "feature": "fare",
+      "importance": 0.09881506230707111,
+      "importance_percent": 9.881506230707112
+    },
+    {
+      "feature": "age",
+      "importance": 0.09440656044391763,
+      "importance_percent": 9.440656044391762
+    }
+  ],
+  "artifacts": {
+    "visualizations": {
+      "survival_distribution": "outputs\\visualizations\\survival_distribution.png",
+      "survival_by_gender": "outputs\\visualizations\\survival_by_gender.png",
+      "survival_by_class": "outputs\\visualizations\\survival_by_class.png",
+      "age_distribution": "outputs\\visualizations\\age_distribution.png",
+      "fare_distribution": "outputs\\visualizations\\fare_distribution.png",
+      "correlation_heatmap": "outputs\\visualizations\\correlation_heatmap.png"
+    },
+    "confusion_matrix": "outputs\\visualizations\\confusion_matrix.png",
+    "overfitting_analysis": "outputs\\visualizations\\overfitting_analysis.png",
+    "feature_importance": "outputs\\visualizations\\feature_importance.png",
+    "decision_tree": "outputs\\visualizations\\decision_tree.png"
+  }
+}

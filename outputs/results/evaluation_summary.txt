@@ -1,0 +1,33 @@
+TITANIC SURVIVAL PREDICTION - ACTUAL EVALUATION RESULTS
+======================================================================
+Dataset shape: 891 rows x 5 columns
+Missing age values filled (full dataset overview): 177
+Missing age values in training split filled: 137
+Missing age values in testing split filled: 40
+Training rows: 712 | Testing rows: 179
+Majority class in training set: 0
+Baseline accuracy: 0.6145
+Decision Tree accuracy (max_depth=4): 0.7765
+Precision: 0.8718
+Recall: 0.4928
+F1-score: 0.6296
+Confusion matrix [[TN, FP], [FN, TP]]: [[105, 5], [35, 34]]
+Best test-depth (1..12): 12 (test accuracy 0.7989)
+
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.75      0.95      0.84       110
+           1       0.87      0.49      0.63        69
+
+    accuracy                           0.78       179
+   macro avg       0.81      0.72      0.73       179
+weighted avg       0.80      0.78      0.76       179
+
+
+Feature importance:
+feature  importance  importance_percent
+    sex    0.598570           59.856978
+ pclass    0.208209           20.820859
+   fare    0.098815            9.881506
+    age    0.094407            9.440656
